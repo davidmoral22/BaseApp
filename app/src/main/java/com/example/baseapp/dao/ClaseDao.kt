@@ -21,7 +21,7 @@ class ClaseDao {
         }
         if (posicion == -1) return false
         listaClases[posicion] = claseActualizada
-            return true
+        return true
     }
 
     fun eliminarPorId(identificador: Int): Boolean = listaClases.removeIf { it.identificador == identificador }
