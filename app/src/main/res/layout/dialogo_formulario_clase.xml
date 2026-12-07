@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/campoNombreClase"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nombre de la clase"
+        android:inputType="textCapWords" />
+
+    <EditText
+        android:id="@+id/campoMonitorClase"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nombre del monitor"
+        android:inputType="textCapWords"
+        android:layout_marginTop="12dp" />
+
+    <EditText
+        android:id="@+id/campoDuracionClase"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Duracion (minutos)"
+        android:inputType="number"
+        android:layout_marginTop="12dp" />
+
+    <EditText
+        android:id="@+id/campoZonaClase"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Zona del gimnasio"
+        android:inputType="textCapWords"
+        android:layout_marginTop="12dp" />
+
+</LinearLayout>
