@@ -3,6 +3,7 @@ package com.example.baseapp.adaptadores
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.example.baseapp.databinding.ElementoClaseBinding
 import com.example.baseapp.modelos.ClaseGimnasio
 
@@ -23,6 +24,17 @@ class ClaseAdaptador(
 
     override fun onBindViewHolder(holder: ClaseViewHolder, position: Int) {
         val clase = listaClases[position]
+        val url = clase.urlImagen?.trim()
+
+        if (!url.isNullOrEmpty()) {
+            holder.binding.imagenClase.load(url) {
+                placeholder(clase.recursoImagen)
+                error(clase.recursoImagen)
+            }
+        } else {
+            holder.binding.imagenClase.setImageResource(clase.recursoImagen)
+        }
+
         holder.binding.textoNombreClase.text = clase.nombre
         holder.binding.textoDetalleClase.text =
             "${clase.monitor} · ${clase.duracionMinutos} min · ${clase.zona}"

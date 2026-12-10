@@ -10,7 +10,10 @@
         android:id="@+id/botonAnadirClase"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Anadir clase" />
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="6dp"
+        android:text="Añadir clase" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/listaClasesVertical"

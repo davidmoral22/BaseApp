@@ -38,14 +38,16 @@ class ClaseFragmento : Fragment() {
         adaptador = ClaseAdaptador(
             listaClases = clasesIniciales,
             alPulsarEditar = { clase, posicion ->
-                DialogoFormularioClase(clase) { nombre, monitor, duracion, zona, idExistente ->
+                DialogoFormularioClase(clase) { nombre, monitor, duracion, zona, urlImagen, idExistente ->
                     if (idExistente != null) {
                         val claseEditada = ClaseGimnasio(
                             identificador = idExistente,
                             nombre = nombre,
                             monitor = monitor,
                             duracionMinutos = duracion,
-                            zona = zona
+                            zona = zona,
+                            recursoImagen = clase.recursoImagen,
+                            urlImagen = urlImagen
                         )
                         if (controlador.editarClase(claseEditada)) {
                             adaptador.actualizarElemento(claseEditada, posicion)
@@ -66,8 +68,9 @@ class ClaseFragmento : Fragment() {
         diseno.listaClasesVertical.adapter = adaptador
 
         diseno.botonAnadirClase.setOnClickListener {
-            DialogoFormularioClase(null) { nombre, monitor, duracion, zona, _ ->
+            DialogoFormularioClase(null) { nombre, monitor, duracion, zona, urlImagen, _ ->
                 val nuevaClase = controlador.crearClase(nombre, monitor, duracion, zona)
+                    .copy(urlImagen = urlImagen)
                 adaptador.anadirElemento(nuevaClase)
             }.show(parentFragmentManager, "DialogoCrearClase")
         }
